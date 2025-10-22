@@ -1,0 +1,33 @@
+# Core FastAPI
+fastapi==0.119.1           # FastAPI framework
+uvicorn==0.38.0            # ASGI server to run FastAPI apps
+starlette==0.48.0          # Core of FastAPI (routing, middleware, etc.)
+anyio==4.11.0              # Async library used by FastAPI
+
+# Data validation
+pydantic==2.12.3           # Data validation and settings management
+pydantic_core==2.41.4      # Core library for Pydantic v2
+
+# Environment & Config
+python-dotenv==1.1.1       # Load .env configuration files
+
+# Utilities
+annotated-types==0.7.0     # Type annotations support for FastAPI
+typing_extensions==4.15.0  # Backport of typing features
+typing-inspection==0.4.2   # Inspect types for advanced validation
+click==8.3.0               # CLI helper, used in some management commands
+colorama==0.4.6            # Colored output in terminal
+
+# Image processing / Media Upload
+Pillow==10.4.0             # Image resizing, thumbnailing, and saving (used in MediaUploader)
+
+# Optional caching (if you enable cache backends)
+cachetools==6.2.1          # In-memory TTL cache fallback
+redis==7.0.0               # Redis backend support for caching & queue
+# pylibmc==1.6.3            # Memcached backend support (optional, requires C++ build tools)
+
+# Mail system
+Jinja2==3.2.0              # Template rendering for emails
+
+# Queue system
+celery==5.3.0

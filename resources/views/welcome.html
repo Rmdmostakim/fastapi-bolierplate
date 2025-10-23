@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to LFast</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/storage/public/assets/logo.png" type="image/x-icon">
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+            /* standard blue gradient */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        /* Container */
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: #f0f0f0;
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Feature list */
+        .features {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .features h2 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            color: #ffeaa7;
+        }
+
+        .features ul {
+            list-style: none;
+        }
+
+        .features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .features li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: #00cec9;
+            font-weight: bold;
+        }
+
+        /* Footer link */
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #ffeaa7;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+            color: #dfe6e9;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .features h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Welcome to LFast!</h1>
+        <p>LFast is a modern, fast (high-performance) web framework for building APIs with Python 3.7+ based on standard
+            Python type hints.</p>
+
+        <div class="features">
+            <h2>Features of this Boilerplate:</h2>
+            <ul>
+                <li>🚀 FastAPI with modern async support</li>
+                <li>📦 Ready-to-use folder structure for scalability</li>
+                <li>📝 Automatic Swagger UI & ReDoc documentation</li>
+                <li>🔐 JWT Authentication & Authorization setup</li>
+                <li>🛠 Easy integration with databases (SQL / NoSQL)</li>
+                <li>💡 WebSockets, Background Tasks & more</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            Learn more about LFast: <a href="https://github.com/Rmdmostakim/fastapi-bolierplate"
+                target="_blank">https://github.com/Rmdmostakim/fastapi-bolierplate</a>
+        </div>
+    </div>
+</body>
+
+</html>

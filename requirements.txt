@@ -27,7 +27,7 @@ redis==7.0.0               # Redis backend support for caching & queue
 # pylibmc==1.6.3            # Memcached backend support (optional, requires C++ build tools)
 
 # Mail system
-Jinja2==3.2.0              # Template rendering for emails
+Jinja2==3.1.6              # Template rendering for emails
 
 # Queue system
 celery==5.3.0

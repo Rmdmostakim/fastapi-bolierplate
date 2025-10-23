@@ -49,12 +49,15 @@ root/
 
 ```bash
 # Create virtual environment
-python -m venv venv
-source venv/bin/activate  # Linux / Mac
-venv\Scripts\activate     # Windows
+python -m venv .venv
+# Activate the virtual environment
+# On Linux / Mac:
+source .venv/bin/activate
+# On Windows:
+.venv\Scripts\activate
 
-# Install dependencies
-pip install fastapi uvicorn python-dotenv jinja2 pillow
+# Install all dependencies
+pip install -r requirements.txt
 ```
 
 ---
@@ -233,6 +236,8 @@ print(Cache.get("token"))
 ## Running the App
 
 ```bash
+# Make sure your virtual environment is activated!
+# Then run:
+python -m venv .venv
 python -m uvicorn main:app --reload
 ```
-now update this readme

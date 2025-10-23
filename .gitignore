@@ -26,8 +26,7 @@ var/
 # Virtual environment
 venv/
 ENV/
-env/
-.env/
+.env
 .venv/
 
 # Tools

@@ -1,6 +1,5 @@
 import os
 from pathlib import Path
-from config import env
 from core.config import config
 
 # Optional: S3/GCS clients can be added later
@@ -12,19 +11,35 @@ class StorageDisk:
 
     def __init__(self, disk_name: str):
         self.disk_name = disk_name
-        self.driver = config(f"storage.disks.{disk_name}.driver", "local")
+        self.driver = config(f"storage.{disk_name}.driver", "local")
+
+        # Get root path or bucket prefix
+        self.root = config(f"storage.{disk_name}.root", "")
+        self.local_path = config("storage.local_path", "")
 
         if self.driver == "local":
-            self.base_path = Path(config(f"storage.disks.{disk_name}.root", "./storage")).resolve()
+            # Build absolute path
+            base = Path("./storage/public")
+            if self.local_path:
+                base = base / self.local_path
+            self.base_path = base.resolve()
             self.base_path.mkdir(parents=True, exist_ok=True)
+            # Base URL for access
+            self.base_url = f"/storage/public"
+            if self.local_path:
+                self.base_url += f"/{self.local_path}"
         elif self.driver == "s3":
-            # Initialize S3 client
-            # self.client = boto3.client(...)
-            pass
+            # S3 client placeholder
+            self.bucket = config(f"storage.s3.bucket", "")
+            self.base_url = f"https://{self.bucket}.s3.amazonaws.com"
+            if self.local_path:
+                self.base_url += f"/{self.local_path}"
         elif self.driver == "gcs":
-            # Initialize GCS client
-            # self.client = gcs_storage.Client(...)
-            pass
+            # GCS client placeholder
+            self.bucket = config(f"storage.gcs.bucket", "")
+            self.base_url = f"https://storage.googleapis.com/{self.bucket}"
+            if self.local_path:
+                self.base_url += f"/{self.local_path}"
         else:
             raise ValueError(f"Unknown storage driver: {self.driver}")
 
@@ -45,8 +60,27 @@ class StorageDisk:
             with open(full_path, "wb") as f:
                 f.write(content)
             return str(full_path)
+        elif self.driver == "s3":
+            import boto3
+            s3_client = boto3.client(
+                's3',
+                aws_access_key_id=config("storage.s3.key"),
+                aws_secret_access_key=config("storage.s3.secret"),
+                region_name=config("storage.s3.region")
+            )
+            s3_path = f"{self.local_path}/{path}" if self.local_path else path
+            s3_client.put_object(Bucket=self.bucket, Key=s3_path, Body=content)
+            return f"https://{self.bucket}.s3.amazonaws.com/{s3_path}"
+
+        elif self.driver == "gcs":
+            from google.cloud import storage as gcs_storage
+            gcs_client = gcs_storage.Client()
+            bucket = gcs_client.bucket(self.bucket)
+            gcs_path = f"{self.local_path}/{path}" if self.local_path else path
+            blob = bucket.blob(gcs_path)
+            blob.upload_from_string(content)
+            return f"https://storage.googleapis.com/{self.bucket}/{gcs_path}"
         else:
-            # TODO: implement S3/GCS
             raise NotImplementedError(f"{self.driver} driver not implemented")
 
     # -------------------------------
@@ -84,6 +118,12 @@ class StorageDisk:
         else:
             raise NotImplementedError(f"{self.driver} driver not implemented")
 
+    # -------------------------------
+    # Get full URL
+    # -------------------------------
+    def url(self, path: str) -> str:
+        return f"{self.base_url}/{path}" if path else self.base_url
+
 
 class StorageManager:
     """Laravel-like Storage facade"""
@@ -92,18 +132,13 @@ class StorageManager:
         self.default_disk = config("storage.default", "local")
         self.disks_cache = {}
 
-    # -------------------------------
-    # Get default disk
-    # -------------------------------
     def disk(self, disk_name: str = None) -> StorageDisk:
         disk_name = disk_name or self.default_disk
-
         if disk_name not in self.disks_cache:
             self.disks_cache[disk_name] = StorageDisk(disk_name)
-
         return self.disks_cache[disk_name]
 
-    # Shortcut: use default disk directly
+    # Shortcuts for default disk
     def store(self, file, path: str):
         return self.disk().store(file, path)
 
@@ -118,6 +153,9 @@ class StorageManager:
 
     def exists(self, path: str) -> bool:
         return self.disk().exists(path)
+
+    def url(self, path: str) -> str:
+        return self.disk().url(path)
 
 
 # Singleton instance like Laravel's Storage facade

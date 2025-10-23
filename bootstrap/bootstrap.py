@@ -6,7 +6,6 @@ from app.http.middleware.ratelimit import RateLimitMiddleware
 from routes import api
 from core.cache import Cache
 from fastapi.responses import FileResponse
-from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 import os
 from core.render import view
@@ -32,7 +31,6 @@ def create_app() -> FastAPI:
         limit=config("app.throttle.limit", 60),
         period=config("app.throttle.period", 60),
     )
-
     # -------------------------
     # Include API routes
     # -------------------------
@@ -47,8 +45,6 @@ def create_app() -> FastAPI:
     # -------------------------
     # Root endpoint
     # -------------------------
-    templates = Jinja2Templates(directory=os.path.join(os.path.dirname(os.path.dirname(__file__)), "resources", "views"))
-
     @app.get("/")
     def read_root(request: Request):
         log.info("Root endpoint called")
